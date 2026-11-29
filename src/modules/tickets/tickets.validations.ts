@@ -1,30 +1,9 @@
 import { z } from 'zod';
+import { TICKET_SEVERITIES, TICKET_STATUSES } from './tickets.constant';
 
-export const ticketSeverityEnum = z.enum([
-  'CRITICAL',
-  'HIGH',
-  'MEDIUM',
-  'LOW',
-  'critical',
-  'high',
-  'medium',
-  'low',
-]);
+export const ticketSeverityEnum = z.enum(TICKET_SEVERITIES);
 
-export const ticketStatusEnum = z.enum([
-  'OPEN',
-  'IN_PROGRESS',
-  'PENDING_VENDOR',
-  'RESOLVED',
-  'ASSIGNED',
-  'CLOSED',
-  'open',
-  'in_progress',
-  'pending_vendor',
-  'resolved',
-  'assigned',
-  'closed',
-]);
+export const ticketStatusEnum = z.enum(TICKET_STATUSES);
 
 export const createTicketSchema = z.object({
   title: z.string().min(3, 'Incident title is required'),
@@ -52,7 +31,3 @@ export const getTicketsQuerySchema = z.object({
   facilityId: z.string().optional(),
   search: z.string().optional(),
 });
-
-export type CreateTicketDto = z.infer<typeof createTicketSchema>;
-export type UpdateTicketStatusDto = z.infer<typeof updateTicketStatusSchema>;
-export type GetTicketsQueryDto = z.infer<typeof getTicketsQuerySchema>;

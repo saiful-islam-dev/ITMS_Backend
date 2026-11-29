@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { FacilitiesController } from './facilities.controller';
 import { validateRequest } from '../../middlewares/validation.middleware';
-import { getFacilitiesQuerySchema } from './facilities.dto';
+import { getFacilitiesQuerySchema } from './facilities.validations';
 import { authenticateJwt } from '../../middlewares/auth.middleware';
 
 export function createFacilitiesRouter(): Router {

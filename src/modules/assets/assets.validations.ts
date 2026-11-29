@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ASSET_STATUSES } from './assets.constant';
 
 export const registerAssetSchema = z.object({
   assetTag: z.string().min(3, 'Asset Tracking ID is required (e.g. AST-8925)'),
@@ -13,7 +14,7 @@ export const registerAssetSchema = z.object({
   warrantyExpires: z.string().min(4, 'Warranty expiry date is required'),
   attachedInvoice: z.string().optional().nullable(),
   tags: z.array(z.string()).optional().default(['Factory Critical', 'Line Automation']),
-  status: z.enum(['ACTIVE', 'MAINTENANCE', 'OFFLINE', 'STORAGE', 'active', 'maintenance', 'offline', 'storage']).optional().default('ACTIVE'),
+  status: z.enum(ASSET_STATUSES).optional().default('ACTIVE'),
   assignedTo: z.string().min(2, 'Designated custodian employee is required'),
   facilityId: z.string().optional(),
   facilityName: z.string().optional().default('Gazipur Plant Complex (Plant A)'),
@@ -33,6 +34,3 @@ export const getAssetsQuerySchema = z.object({
   status: z.string().optional(),
   search: z.string().optional(),
 });
-
-export type RegisterAssetDto = z.infer<typeof registerAssetSchema>;
-export type GetAssetsQueryDto = z.infer<typeof getAssetsQuerySchema>;

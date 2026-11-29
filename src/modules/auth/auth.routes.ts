@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { AuthController } from './auth.controller';
 import { validateRequest } from '../../middlewares/validation.middleware';
-import { registerSchema, loginSchema, refreshTokenSchema } from './auth.dto';
+import { registerSchema, loginSchema, refreshTokenSchema } from './auth.validations';
 import { authenticateJwt } from '../../middlewares/auth.middleware';
 
 export function createAuthRouter(): Router {

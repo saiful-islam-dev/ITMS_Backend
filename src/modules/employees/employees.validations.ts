@@ -1,22 +1,16 @@
 import { z } from 'zod';
+import {
+  EMPLOYEE_STATUSES,
+  EMPLOYEE_TABS,
+  DEFAULT_EMPLOYEE_PAGE_SIZE,
+} from './employees.constant';
 
-export const employeeStatusEnum = z.enum([
-  'ACTIVE',
-  'ON_CALL',
-  'LEAVE',
-  'SUSPENDED',
-  'OFFBOARDING',
-  'active',
-  'on_call',
-  'leave',
-  'suspended',
-  'offboarding',
-]);
+export const employeeStatusEnum = z.enum(EMPLOYEE_STATUSES);
 
 export const getEmployeesQuerySchema = z.object({
   page: z.coerce.number().int().positive().optional().default(1),
-  limit: z.coerce.number().int().positive().optional().default(8),
-  tab: z.enum(['all', 'supervisors', 'corporate', 'it_systems']).optional().default('all'),
+  limit: z.coerce.number().int().positive().optional().default(DEFAULT_EMPLOYEE_PAGE_SIZE),
+  tab: z.enum(EMPLOYEE_TABS).optional().default('all'),
   department: z.string().optional(),
   facilityId: z.string().optional(),
   location: z.string().optional(),
@@ -46,7 +40,3 @@ export const createEmployeeSchema = z.object({
 export const updateEmployeeStatusSchema = z.object({
   status: employeeStatusEnum,
 });
-
-export type GetEmployeesQueryDto = z.infer<typeof getEmployeesQuerySchema>;
-export type CreateEmployeeDto = z.infer<typeof createEmployeeSchema>;
-export type UpdateEmployeeStatusDto = z.infer<typeof updateEmployeeStatusSchema>;

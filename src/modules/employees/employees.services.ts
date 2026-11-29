@@ -1,5 +1,5 @@
 import { prisma } from '../../database/prisma.client';
-import { GetEmployeesQueryDto, CreateEmployeeDto } from './employees.dto';
+import { GetEmployeesQueryDto, CreateEmployeeDto } from './employees.interface';
 import { NotFoundError, ConflictError } from '../../errors/app.error';
 import { EmployeeStatus } from '@prisma/client';
 

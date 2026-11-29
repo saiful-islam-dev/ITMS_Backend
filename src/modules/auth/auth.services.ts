@@ -1,7 +1,7 @@
 import { prisma } from '../../database/prisma.client';
 import { PasswordUtil } from '../../utils/password.util';
 import { JwtUtil } from '../../utils/jwt.util';
-import { RegisterDto, LoginDto } from './auth.dto';
+import { RegisterDto, LoginDto } from './auth.interface';
 import { ConflictError, UnauthorizedError, NotFoundError } from '../../errors/app.error';
 import { Role } from '../../constants/roles.enum';
 

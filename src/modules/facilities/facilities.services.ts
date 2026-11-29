@@ -1,5 +1,5 @@
 import { prisma } from '../../database/prisma.client';
-import { GetFacilitiesQueryDto } from './facilities.dto';
+import { GetFacilitiesQueryDto } from './facilities.interface';
 import { NotFoundError } from '../../errors/app.error';
 
 export class FacilitiesService {

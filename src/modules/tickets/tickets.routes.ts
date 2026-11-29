@@ -5,7 +5,7 @@ import {
   createTicketSchema,
   updateTicketStatusSchema,
   getTicketsQuerySchema,
-} from './tickets.dto';
+} from './tickets.validations';
 import { authenticateJwt } from '../../middlewares/auth.middleware';
 
 export function createTicketsRouter(): Router {

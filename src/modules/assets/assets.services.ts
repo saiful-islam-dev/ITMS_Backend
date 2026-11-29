@@ -1,5 +1,5 @@
 import { prisma } from '../../database/prisma.client';
-import { RegisterAssetDto, GetAssetsQueryDto } from './assets.dto';
+import { RegisterAssetDto, GetAssetsQueryDto } from './assets.interface';
 import { ConflictError, NotFoundError } from '../../errors/app.error';
 import { AssetStatus } from '@prisma/client';
 

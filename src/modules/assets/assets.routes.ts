@@ -4,7 +4,7 @@ import path from 'path';
 import fs from 'fs';
 import { AssetsController } from './assets.controller';
 import { validateRequest } from '../../middlewares/validation.middleware';
-import { registerAssetSchema, getAssetsQuerySchema } from './assets.dto';
+import { registerAssetSchema, getAssetsQuerySchema } from './assets.validations';
 import { authenticateJwt } from '../../middlewares/auth.middleware';
 
 // Ensure uploads/challans directory exists

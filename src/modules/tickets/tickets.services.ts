@@ -1,5 +1,5 @@
 import { prisma } from '../../database/prisma.client';
-import { CreateTicketDto, GetTicketsQueryDto } from './tickets.dto';
+import { CreateTicketDto, GetTicketsQueryDto } from './tickets.interface';
 import { TicketSeverity, TicketStatus } from '@prisma/client';
 
 export class TicketsService {

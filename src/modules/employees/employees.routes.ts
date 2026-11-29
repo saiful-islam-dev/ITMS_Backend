@@ -5,7 +5,7 @@ import {
   getEmployeesQuerySchema,
   createEmployeeSchema,
   updateEmployeeStatusSchema,
-} from './employees.dto';
+} from './employees.validations';
 import { authenticateJwt } from '../../middlewares/auth.middleware';
 
 export function createEmployeesRouter(): Router {
